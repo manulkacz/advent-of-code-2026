@@ -25,6 +25,7 @@
   <ItemGroup>
     <Compile Include="src/Console.fs" />
     <Compile Include="src/Days/Day1.fs" />
+    <Compile Include="src/Days/Day2.fs" />
     <Compile Include="src/Command/AdventOfCode.fs" />
   </ItemGroup>
 
