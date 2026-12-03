@@ -9,7 +9,27 @@ module AdventOfCode =
     open Feather.ErrorHandling.Result.Operators
     open MF.Utils
 
-    // todo - add more days here ...
+    [<RequireQualifiedAccess>]
+    module private Day1 =
+
+        let private productOfRankedIds order count input =
+            input
+            |> List.map int
+            |> List.countBy id
+            |> order
+            |> List.truncate count
+            |> List.map fst
+            |> List.fold ( * ) 1
+
+        // Analyze your list of IDs. What do you get if you multiply together the three IDs
+        // which appear most often?
+        let task1 (input: string list) =
+            productOfRankedIds (List.sortByDescending snd) 3 input
+
+        // Analyze your list of IDs. What do you get if you multiply together the three IDs
+        // which appear least often?
+        let task2 (input: string list) =
+            productOfRankedIds (List.sortBy snd) 3 input
 
     [<RequireQualifiedAccess>]
     module private DayExample =
@@ -81,6 +101,13 @@ module AdventOfCode =
                 else inputLines |> DayExample.task2
 
             return! handleResult int64 result
+        | 1 ->
+            let result =
+                if firstPuzzle
+                then inputLines |> Day1.task1
+                else inputLines |> Day1.task2
+
+            return! handleResult int result
         | day ->
             return! sprintf "Day %A is not ready yet." day |> err |> Error
     }
