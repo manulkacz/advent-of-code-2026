@@ -27,6 +27,3 @@ paket-files/
 dist
 
 global.json
-
-# Haskell
-dist-newstyle/

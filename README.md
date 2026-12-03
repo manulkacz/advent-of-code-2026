@@ -5,12 +5,11 @@ Advent of Code 2026
 
 > A console app solving an [Advent of Code 2026](https://adventofcode.com/2026)
 
-Solved twice, in F# and in Haskell. Both read the same inputs from `data/`.
+Solved in F#, with puzzle inputs stored in `data/`.
 
 ```
-data/       puzzle inputs shared by both languages (data/day<N>/input.txt)
+data/       puzzle inputs (data/day<N>/input.txt)
 fsharp/     F# console application (.NET 10)
-haskell/    Haskell application (GHC + cabal)
 ```
 
 All commands below are run from the repository root unless stated otherwise.
@@ -79,69 +78,3 @@ Run tests locally
 ```sh
 ./build.sh -t Tests
 ```
-
-## Haskell
-
-    Usage: console <day> <input> [<expectedResult>] [-s|--second-puzzle]
-
-First task of the day
-```shell
-haskell/bin/console 0 data/day0/input.txt
-```
-
-Second task of the day
-```shell
-haskell/bin/console 0 data/day0/input.txt -s
-```
-
-NOTE: this will only output the result, if you want to validate directly pass a third argument.
-
-`bin/console` builds the application when needed and then runs it.
-
-### Development
-
-Run in the `haskell/` directory.
-
-Build
-```sh
-cabal build
-```
-
-Open a REPL with the project loaded
-```sh
-cabal repl
-```
-
-Adding a day:
-1. create `src/Days/DayNN.hs` exporting `task1` and `task2`
-2. list the module under `exposed-modules` in `advent-of-code.cabal`
-3. add it to `solve` in `app/Main.hs`
-
-### Cheatsheet (F# → Haskell)
-
-#### Pipes and composition
-
-| F#        | Haskell   | Notes                                           |
-| --------- | --------- | ----------------------------------------------- |
-| `x \|> f` | `x & f`   | needs `import Data.Function ((&))`              |
-| `f >> g`  | `f >>> g` | needs `import Control.Arrow ((>>>))`            |
-| `g << f`  | `g . f`   | built in; the usual way to compose              |
-| `f <\| x` | `f $ x`   | built in; the usual way to drop parentheses     |
-
-`>>` exists in Haskell, but it sequences two monadic actions and discards the first result — it is not F#'s composition.
-
-The same expression, `sum (filter even (map (* 2) numbers))`, written three ways:
-
-```haskell
--- F# style, left to right
-numbers & map (* 2) & filter even & sum
-
--- idiomatic: $ replaces "parentheses to the end of the line"
-sum $ filter even $ map (* 2) numbers
-
--- idiomatic point-free: compose, no argument named (like F# `let f = List.map .. >> List.sum`)
-total = sum . filter even . map (* 2)
-```
-
-- List functions take the list as the last argument, like `List.map f xs`, so pipelines work the same way.
-- Haskell infers types in any order, so it does not need the data-first pipe; that is why right-to-left `$` and `.` are the norm.

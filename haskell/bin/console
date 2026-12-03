@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-
-cabal --project-dir="$ROOT" run -v0 advent-of-code -- "$@"
