@@ -16,13 +16,11 @@ module Day2 =
 
         instructions |> Seq.fold step 0
 
-    // Starting at a red waypoint, what distance would the program cause the robot to travel?
     let task1 (input: string list) =
         input
         |> List.head
         |> robotSteps
 
-    // Starting at a red waypoint, what distance would the rearranged program cause the robot to travel?
     let task2 (input: string list) =
         let waypointOrder point =
             if point = InitialStep then Waypoints.Length else Waypoints.IndexOf(point)
