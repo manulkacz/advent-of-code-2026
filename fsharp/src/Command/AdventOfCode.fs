@@ -101,6 +101,13 @@ module AdventOfCode =
                 else inputLines |> Day3.task2
 
             return! handleResult int result
+        | 4 ->
+            let result =
+                if firstPuzzle
+                then inputLines |> Day4.task1
+                else inputLines |> Day4.task2
+
+            return! handleResult int result
         | day ->
             return! sprintf "Day %A is not ready yet." day |> err |> Error
     }

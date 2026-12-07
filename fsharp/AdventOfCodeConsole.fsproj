@@ -27,6 +27,7 @@
     <Compile Include="src/Days/Day1.fs" />
     <Compile Include="src/Days/Day2.fs" />
     <Compile Include="src/Days/Day3.fs" />
+    <Compile Include="src/Days/Day4.fs" />
     <Compile Include="src/Command/AdventOfCode.fs" />
   </ItemGroup>
 
