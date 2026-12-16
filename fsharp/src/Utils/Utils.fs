@@ -225,6 +225,9 @@ module Utils =
         f a
         a
 
+    let dump a =
+        printfn "%A" a
+
 [<RequireQualifiedAccess>]
 module Serialize =
     module private Json =
